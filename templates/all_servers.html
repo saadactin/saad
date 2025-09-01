@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}All Servers{% endblock %}
+{% block content %}
+<h2>All SQL Servers</h2>
+
+{% if servers %}
+    <ul class="list-group">
+    {% for name, srv in servers.items() %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <strong>{{ name }}</strong> ({{ srv.server }})
+            <a class="btn btn-sm btn-primary" href="{{ url_for('databases', server_name=name) }}">View Databases</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-warning">No servers configured yet.</div>
+{% endif %}
+{% endblock %}

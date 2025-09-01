@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Manage Servers{% endblock %}
+{% block content %}
+<h2>Manage SQL Servers</h2>
+
+<form id="add-server-form" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-2"><input class="form-control" name="name" placeholder="Name" required></div>
+        <div class="col-md-3"><input class="form-control" name="server" placeholder="Server Address" required></div>
+        <div class="col-md-2"><input class="form-control" name="port" placeholder="Port" value="1433" required></div>
+        <div class="col-md-2"><input class="form-control" name="username" placeholder="Username" required></div>
+        <div class="col-md-2"><input type="password" class="form-control" name="password" placeholder="Password" required></div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-success">Add</button>
+        </div>
+    </div>
+</form>
+
+<h3>Configured Servers</h3>
+<ul class="list-group">
+{% for name, srv in sqlservers.items() %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <strong>{{ name }}</strong> → {{ srv.server }}:{{ srv.port }} ({{ srv.username }})
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteServer('{{ name }}')">Delete</button>
+    </li>
+{% endfor %}
+</ul>
+
+<script>
+document.getElementById("add-server-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const payload = Object.fromEntries(formData.entries());
+    payload.port = parseInt(payload.port);
+
+    const res = await fetch("{{ url_for('manage_server.api_sqlservers_add') }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.status === "ok") {
+        alert(data.message);
+        location.reload();
+    } else {
+        alert("❌ Error: " + (data.error || "Unknown"));
+    }
+});
+
+async function deleteServer(name) {
+    if (!confirm("Delete server " + name + "?")) return;
+    const res = await fetch("/api/sqlservers/delete/" + name, { method: "DELETE" });
+    const data = await res.json();
+    if (data.status === "ok") {
+        alert(data.message);
+        location.reload();
+    } else {
+        alert("❌ Error: " + (data.error || "Unknown"));
+    }
+}
+</script>
+{% endblock %}

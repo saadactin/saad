@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Databases - {{ server_name }}{% endblock %}
+
+{% block content %}
+<h2>Databases in {{ server_name }}</h2>
+
+{% if databases %}
+    <ul class="list-group">
+    {% for db in databases %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ db }}</span>
+            <div>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('database_details', server_name=server_name, db_name=db) }}">View Tables</a>
+                
+                <!-- Sync Database Button -->
+                <form method="post" action="{{ url_for('sync_database', server_name=server_name, db_name=db) }}" style="display:inline;" onsubmit="startSync('{{ server_name }}', '{{ db }}'); return false;">
+                    <button class="btn btn-sm btn-primary" id="sync-btn-{{ db }}">Sync Database</button>
+                </form>
+
+                <!-- Status Message -->
+                <span id="sync-status-{{ db }}" class="ms-2 text-muted"></span>
+            </div>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-warning">No databases found on this server.</div>
+{% endif %}
+
+<a class="btn btn-outline-dark mt-3" href="{{ url_for('index') }}">⬅ Back to Servers</a>
+
+<script>
+// Object to track active syncs
+let activeSyncs = {};
+
+function startSync(server, db) {
+    const statusSpan = document.getElementById(`sync-status-${db}`);
+    const syncBtn = document.getElementById(`sync-btn-${db}`);
+
+    // Disable button and show initial message
+    syncBtn.disabled = true;
+    statusSpan.textContent = "⏳ Sync started...";
+
+    // Trigger Flask sync route
+    fetch(`/server/${server}/database/${db}/sync`, { method: 'POST' })
+        .then(res => {
+            activeSyncs[db] = true;
+            pollSyncStatus(server, db);
+        })
+        .catch(err => {
+            statusSpan.textContent = "❌ Failed to start sync.";
+            syncBtn.disabled = false;
+        });
+}
+
+function pollSyncStatus(server, db) {
+    const statusSpan = document.getElementById(`sync-status-${db}`);
+    const syncBtn = document.getElementById(`sync-btn-${db}`);
+    
+    fetch(`/server/${server}/database/${db}/sync/status`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.status.startsWith("completed")) {
+                statusSpan.textContent = "✅ Sync completed!";
+                syncBtn.disabled = false;
+                delete activeSyncs[db];
+            } else if (data.status.startsWith("failed")) {
+                statusSpan.textContent = `❌ Sync failed: ${data.status.split(':')[1]}`;
+                syncBtn.disabled = false;
+                delete activeSyncs[db];
+            } else {
+                // Still running, poll again after 3 sec
+                setTimeout(() => pollSyncStatus(server, db), 3000);
+            }
+        })
+        .catch(err => {
+            statusSpan.textContent = "⚠ Error checking status";
+            syncBtn.disabled = false;
+        });
+}
+</script>
+{% endblock %}

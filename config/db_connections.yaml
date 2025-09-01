@@ -1,0 +1,22 @@
+postgresql:
+  database: my_postgres_db
+  host: localhost
+  password: my_password
+  port: 5432
+  username: postgres
+sqlservers:
+  SERVER1:
+    password: root
+    server: localhost
+    skip_databases:
+    - master
+    - tempdb
+    username: sa
+  server2:
+    check_new_databases: true
+    password: root
+    port: 1433
+    server: 192.168.18.124
+    skip_databases: []
+    sync_mode: hybrid
+    username: sa

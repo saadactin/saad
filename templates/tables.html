@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Tables - {{ db_name }}{% endblock %}
+
+{% block content %}
+<h2>Tables in <code>{{ db_name }}</code> (Server: {{ server_name }})</h2>
+<p>Total Objects: <strong>{{ object_count }}</strong></p>
+
+{% if tables %}
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Table</th>
+            <th>Rows</th>
+            <th>Size (MB)</th>
+            <th>Actions</th> <!-- For Sync Button -->
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in tables %}
+        <tr>
+            <td>{{ t.table_name }}</td>
+            <td>{{ "{:,}".format(t.rows) if t.rows is not none else "N/A" }}</td>
+            <td>{{ '%.2f'|format(t.size_mb) if t.size_mb is not none else "N/A" }}</td>
+            <td>
+                <form method="post" action="{{ url_for('sync_table', server_name=server_name, db_name=db_name, table_name=t.table_name) }}">
+                    <button class="btn btn-sm btn-primary" type="submit">Sync</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <div class="alert alert-warning">No tables found in this database.</div>
+{% endif %}
+
+<a class="btn btn-outline-dark mt-3" href="{{ url_for('databases', server_name=server_name) }}">⬅ Back to Databases</a>
+{% endblock %}

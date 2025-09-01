@@ -1,0 +1,173 @@
+2025-09-01 14:46:00,784 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-01 14:46:00,784 - INFO - [33mPress CTRL+C to quit[0m
+2025-09-01 14:46:00,786 - INFO -  * Restarting with stat
+2025-09-01 14:46:01,501 - WARNING -  * Debugger is active!
+2025-09-01 14:46:01,502 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 14:46:03,017 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:03] "GET / HTTP/1.1" 200 -
+2025-09-01 14:46:06,923 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:06] "[35m[1mGET /server/SERVER1/databases HTTP/1.1[0m" 500 -
+2025-09-01 14:46:07,051 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:07] "GET /server/SERVER1/databases?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-09-01 14:46:07,052 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:07] "GET /server/SERVER1/databases?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-09-01 14:46:07,108 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:07] "GET /server/SERVER1/databases?__debugger__=yes&cmd=resource&f=console.png&s=jgxEJwhrbJ0XllCNzlmf HTTP/1.1" 200 -
+2025-09-01 14:46:07,117 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:07] "GET /server/SERVER1/databases?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-09-01 14:46:46,689 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:46] "GET / HTTP/1.1" 200 -
+2025-09-01 14:46:48,044 - INFO - 127.0.0.1 - - [01/Sep/2025 14:46:48] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:47:03,670 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:03] "GET /manage-servers HTTP/1.1" 200 -
+2025-09-01 14:47:14,599 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:14] "POST /api/sqlservers/add HTTP/1.1" 200 -
+2025-09-01 14:47:15,965 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:15] "GET /manage-servers HTTP/1.1" 200 -
+2025-09-01 14:47:18,035 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:18] "GET / HTTP/1.1" 200 -
+2025-09-01 14:47:19,804 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:19] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 14:47:22,305 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:22] "GET /server/server2/database/CompanyDB2 HTTP/1.1" 200 -
+2025-09-01 14:47:27,327 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:27] "GET /server/server2/database/vikas1 HTTP/1.1" 200 -
+2025-09-01 14:47:34,018 - ERROR - Error processing server2: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 14:47:34,020 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:34] "[32mPOST /server/server2/database/vikas1/sync HTTP/1.1[0m" 302 -
+2025-09-01 14:47:34,236 - INFO - 127.0.0.1 - - [01/Sep/2025 14:47:34] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 14:48:14,862 - INFO - 127.0.0.1 - - [01/Sep/2025 14:48:14] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 14:48:17,932 - INFO - 127.0.0.1 - - [01/Sep/2025 14:48:17] "GET / HTTP/1.1" 200 -
+2025-09-01 14:48:19,830 - INFO - 127.0.0.1 - - [01/Sep/2025 14:48:19] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:48:23,381 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 14:48:23,383 - INFO - 127.0.0.1 - - [01/Sep/2025 14:48:23] "[32mPOST /server/SERVER1/database/CompanyDB/sync HTTP/1.1[0m" 302 -
+2025-09-01 14:48:23,395 - INFO - 127.0.0.1 - - [01/Sep/2025 14:48:23] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:54:31,662 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 14:54:31,664 - INFO - 127.0.0.1 - - [01/Sep/2025 14:54:31] "[32mPOST /server/SERVER1/database/abc/sync HTTP/1.1[0m" 302 -
+2025-09-01 14:54:31,742 - INFO - 127.0.0.1 - - [01/Sep/2025 14:54:31] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:54:37,496 - INFO - 127.0.0.1 - - [01/Sep/2025 14:54:37] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:57:57,178 - INFO -  * Detected change in 'C:\\Users\\SaadSayyed\\Desktop\\newservers\\app.py', reloading
+2025-09-01 14:57:57,346 - INFO -  * Restarting with stat
+2025-09-01 14:57:58,202 - WARNING -  * Debugger is active!
+2025-09-01 14:57:58,203 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 14:57:59,084 - INFO - 127.0.0.1 - - [01/Sep/2025 14:57:59] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:58:02,097 - INFO - 127.0.0.1 - - [01/Sep/2025 14:58:02] "[32mPOST /server/SERVER1/database/CompanyDB2/sync HTTP/1.1[0m" 302 -
+2025-09-01 14:58:02,107 - INFO - 127.0.0.1 - - [01/Sep/2025 14:58:02] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 14:58:02,181 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 14:58:02,182 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 14:59:11,589 - INFO - 127.0.0.1 - - [01/Sep/2025 14:59:11] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:00:47,872 - INFO -  * Detected change in 'C:\\Users\\SaadSayyed\\Desktop\\newservers\\app.py', reloading
+2025-09-01 15:00:48,007 - INFO -  * Restarting with stat
+2025-09-01 15:00:48,836 - WARNING -  * Debugger is active!
+2025-09-01 15:00:48,839 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 15:00:50,637 - INFO - 127.0.0.1 - - [01/Sep/2025 15:00:50] "[32mPOST /server/SERVER1/database/CompanyDB2/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:00:50,711 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:00:50,711 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:00:50,790 - INFO - 127.0.0.1 - - [01/Sep/2025 15:00:50] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:01:18,498 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:18] "GET / HTTP/1.1" 200 -
+2025-09-01 15:01:20,391 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:20] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:26,157 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:26] "[32mPOST /server/server2/database/vikas1/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:01:26,205 - ERROR - Error processing server2: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:01:26,207 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:01:26,219 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:26] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:26,237 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:26] "[35m[1mGET /server/server2/database/vikas1/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:01:29,771 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:29] "[32mPOST /server/server2/database/vikas1/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:01:29,832 - ERROR - Error processing server2: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:01:29,833 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:01:29,960 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:29] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:29,978 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:29] "[35m[1mGET /server/server2/database/vikas1/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:01:31,585 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:31] "GET /server/server2/database/vikas1 HTTP/1.1" 200 -
+2025-09-01 15:01:40,986 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:40] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:43,139 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:43] "[32mPOST /server/server2/database/hel/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:01:43,188 - ERROR - Error processing server2: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:01:43,190 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:01:43,197 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:43] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:43,217 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:43] "[35m[1mGET /server/server2/database/hel/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:01:48,749 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:48] "GET /server/server2/databases HTTP/1.1" 200 -
+2025-09-01 15:01:50,117 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:50] "GET / HTTP/1.1" 200 -
+2025-09-01 15:01:51,749 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:51] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:01:53,534 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:53] "[32mPOST /server/SERVER1/database/abc/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:01:53,610 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:01:53,612 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:01:53,623 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:53] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:01:53,642 - INFO - 127.0.0.1 - - [01/Sep/2025 15:01:53] "[35m[1mGET /server/SERVER1/database/abc/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:02:10,921 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-01 15:02:10,921 - INFO - [33mPress CTRL+C to quit[0m
+2025-09-01 15:02:10,922 - INFO -  * Restarting with stat
+2025-09-01 15:02:11,589 - WARNING -  * Debugger is active!
+2025-09-01 15:02:11,591 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 15:02:14,430 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:14] "[32mPOST /server/SERVER1/database/abc/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:02:14,525 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:02:14,527 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:02:14,589 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:14] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:02:14,598 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:14] "[35m[1mGET /server/SERVER1/database/abc/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:02:15,536 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:15] "[32mPOST /server/SERVER1/database/abc/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:02:15,571 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:15] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:02:15,583 - INFO - 127.0.0.1 - - [01/Sep/2025 15:02:15] "[35m[1mGET /server/SERVER1/database/abc/sync/status HTTP/1.1[0m" 500 -
+2025-09-01 15:02:15,601 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:02:15,601 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:03:07,816 - INFO -  * Detected change in 'C:\\Users\\SaadSayyed\\Desktop\\newservers\\app.py', reloading
+2025-09-01 15:03:07,942 - INFO -  * Restarting with stat
+2025-09-01 15:03:08,804 - WARNING -  * Debugger is active!
+2025-09-01 15:03:08,806 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 15:03:12,825 - INFO -  * Detected change in 'C:\\Users\\SaadSayyed\\Desktop\\newservers\\app.py', reloading
+2025-09-01 15:03:12,943 - INFO -  * Restarting with stat
+2025-09-01 15:03:13,723 - WARNING -  * Debugger is active!
+2025-09-01 15:03:13,726 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 15:03:32,290 - INFO - 127.0.0.1 - - [01/Sep/2025 15:03:32] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:03:34,099 - INFO - 127.0.0.1 - - [01/Sep/2025 15:03:34] "[32mPOST /server/SERVER1/database/abc/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:03:34,111 - INFO - 127.0.0.1 - - [01/Sep/2025 15:03:34] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:03:34,121 - INFO - 127.0.0.1 - - [01/Sep/2025 15:03:34] "GET /server/SERVER1/database/abc/sync/status HTTP/1.1" 200 -
+2025-09-01 15:03:34,183 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:03:34,184 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:03:37,135 - INFO - 127.0.0.1 - - [01/Sep/2025 15:03:37] "GET /server/SERVER1/database/abc/sync/status HTTP/1.1" 200 -
+2025-09-01 15:05:08,041 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:08] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:05:12,102 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:12] "GET /server/SERVER1/database/JuiceDB HTTP/1.1" 200 -
+2025-09-01 15:05:17,450 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:17] "[32mPOST /server/SERVER1/database/JuiceDB/table/dbo.db111/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:05:17,512 - ERROR - Table sync failed: dbo.db111, error: full_sync_database() got an unexpected keyword argument 'tables_to_sync'
+2025-09-01 15:05:17,886 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:17] "GET /server/SERVER1/database/JuiceDB HTTP/1.1" 200 -
+2025-09-01 15:05:56,029 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:56] "GET /server/SERVER1/database/JuiceDB HTTP/1.1" 200 -
+2025-09-01 15:05:59,791 - INFO - 127.0.0.1 - - [01/Sep/2025 15:05:59] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:06:02,294 - INFO - 127.0.0.1 - - [01/Sep/2025 15:06:02] "[32mPOST /server/SERVER1/database/JuiceDB/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:06:02,313 - INFO - 127.0.0.1 - - [01/Sep/2025 15:06:02] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:06:02,322 - INFO - 127.0.0.1 - - [01/Sep/2025 15:06:02] "GET /server/SERVER1/database/JuiceDB/sync/status HTTP/1.1" 200 -
+2025-09-01 15:06:02,354 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:06:02,356 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:06:05,344 - INFO - 127.0.0.1 - - [01/Sep/2025 15:06:05] "GET /server/SERVER1/database/JuiceDB/sync/status HTTP/1.1" 200 -
+2025-09-01 15:12:11,865 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-09-01 15:12:11,865 - INFO - [33mPress CTRL+C to quit[0m
+2025-09-01 15:12:11,867 - INFO -  * Restarting with stat
+2025-09-01 15:12:12,611 - WARNING -  * Debugger is active!
+2025-09-01 15:12:12,613 - INFO -  * Debugger PIN: 238-975-676
+2025-09-01 15:12:15,040 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:15] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:12:17,929 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:17] "GET / HTTP/1.1" 200 -
+2025-09-01 15:12:20,520 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:20] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:12:24,469 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:24] "[32mPOST /server/SERVER1/database/CompanyDB/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:12:24,483 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:24] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:12:24,488 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:24] "GET /server/SERVER1/database/CompanyDB/sync/status HTTP/1.1" 200 -
+2025-09-01 15:12:24,569 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:12:24,570 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:12:27,501 - INFO - 127.0.0.1 - - [01/Sep/2025 15:12:27] "GET /server/SERVER1/database/CompanyDB/sync/status HTTP/1.1" 200 -
+2025-09-01 15:13:06,269 - INFO - 127.0.0.1 - - [01/Sep/2025 15:13:06] "[32mPOST /server/SERVER1/database/JuiceDB/sync HTTP/1.1[0m" 302 -
+2025-09-01 15:13:06,319 - ERROR - Error processing SERVER1: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-09-01 15:13:06,320 - INFO - Full database sync completed: {'databases': 0, 'tables': 0, 'successful_syncs': 0, 'failed_syncs': 1, 'rows_processed': 0, 'rows_inserted': 0}
+2025-09-01 15:13:06,335 - INFO - 127.0.0.1 - - [01/Sep/2025 15:13:06] "GET /server/SERVER1/databases HTTP/1.1" 200 -
+2025-09-01 15:13:06,347 - INFO - 127.0.0.1 - - [01/Sep/2025 15:13:06] "GET /server/SERVER1/database/JuiceDB/sync/status HTTP/1.1" 200 -
